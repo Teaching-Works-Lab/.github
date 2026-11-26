@@ -15,6 +15,7 @@
 | 对比、修正或套用试卷 Word 模板 | [exam-word-skill](https://github.com/Teaching-Works-Lab/exam-word-skill) | DOCX、PDF、标准模板 | 差异报告、规范化试卷 DOCX |
 | 整理和检查课程考核归档材料 | [course-assessment-archive-skill](https://github.com/Teaching-Works-Lab/course-assessment-archive-skill) | 制度要求、已有材料、角色范围 | 目录树、文件映射、缺项与责任清单 |
 | 运营学习通课程（题库、章节、作业发布、资料库） | [chaoxing-ops](https://github.com/Teaching-Works-Lab/chaoxing-ops) | 题目内容、课程参数（`courseId` / `clazzId` / `cpi` / `enc`） | 题库 `.xls`、已发布的测验/作业、已上传的课程资料 |
+| 发布线下纸考/网评考试（导入、组卷、给分规则、发布、批阅） | [exam-publish](https://github.com/Teaching-Works-Lab/exam-publish) | 已出的试卷 Word、多选题判分规则、发放班级、批阅方式 | 已发布考试、考试通知、考试答题纸、批阅设置 |
 | 查询其他机械与车辆专业 2025 版课程依据 | [mechanical-engineering-syllabus](https://github.com/Teaching-Works-Lab/mechanical-engineering-syllabus)（及 upgrade、energy-and-power、vehicle 各版本） | 课程名称或代码 | 课程字段、指标点关系、派生追踪 |
 | 归档课程教学成果（大纲 + 教案） | [course-teaching-archive](https://github.com/Teaching-Works-Lab/course-teaching-archive) | 已编制的课程大纲、教案 | 按年份分版本的原子化归档目录 |
 | 把 Word 官方模板变成可复用填写 Skill，或填写校内项目申请书 | [word-template-auto-fill-skill](https://github.com/Teaching-Works-Lab/word-template-auto-fill-skill) | `.docx` 模板 + 内容 JSON | 格式零改动的已填 DOCX / 新专用 Skill |
@@ -37,6 +38,9 @@ flowchart TD
     H -.教学成果存档.-> L[Course Teaching Archive]
     M[学习通教师端 mooc2-ans] --> N[Chaoxing Ops]
     N --> O[题库 / 章节 / 测验 / 作业发布 / 资料库]
+    N1[已出的试卷 Word] --> N2[Exam Publish<br/>前馈确认→执行→终检→发布]
+    N2 --> O1[线下考试 / 考试通知 / 答题纸 / 批阅设置]
+    I -.试卷文档处理配合.-> N2
     P[Word 官方模板 .docx] --> Q[Docx Template to Skill]
     Q -->|生成但不自动安装| R[模板专用填写 Skill]
     T[内容 JSON] --> S[格式零改动的已填 DOCX]
@@ -53,6 +57,7 @@ flowchart TD
 - **可选协作**：试卷 Word、考核归档和专业数据 Skill 独立安装；任务需要时再组合。
 - **生成产物**：培养方案工厂生成新的专业 Skill，但不会静默安装它；Word 模板元技能生成的专用填写 Skill 同样不会静默安装。
 - **独立运营层**：`chaoxing-ops` 面向学习通平台实操（题库导入、章节管理、作业发布、资料库上传），不依赖课程文档链路。`word-template-auto-fill-skill` 是独立的模板填写层：元技能产出专用 Skill，申请书实例直接套用官方模板，两者都用 `verify_fill.py` 独立验收格式保真。`course-teaching-archive` 是纯存档仓库，不含可执行 Skill。
+- **考试发布层**：`exam-publish` 面向学习通**线下纸考/网评**考试的发布（线下题库、Word 智能导入组卷、给分规则、考试设置、发放班级、发布与通知、批阅设置），以「前馈确认 → 执行 → 发布前终检 → 发布」为主线。它与 `chaoxing-ops`（课程内在线运营）分属两套系统、互补不重叠；与 `exam-word-skill` 在纸质卷给分说明上协作——系统多选给分规则必须与纸质卷说明一致，这是发布前最高优先级的前馈项。
 
 ## 安装与触发不是一回事
 
@@ -71,7 +76,7 @@ codex plugin add intelligent-manufacturing-syllabus@teaching-works-lab
 
 添加 Marketplace 只是获得可安装目录，不会自动安装全部 Plugin。安装一个 Plugin 也不会自动安装它的可选协作项或生成产物。
 
-> `chaoxing-ops` 走文件系统安装（`git clone https://github.com/Teaching-Works-Lab/chaoxing-ops.git ~/.workbuddy/skills/chaoxing-ops`），不在 Marketplace 目录内；安装与运行要求见其仓库 README。`word-template-auto-fill-skill` 同样不在 Marketplace 内，用包内 `python install.py` 安装两个 Skill（依赖 lxml，装后跑 `check_env.py`）。`course-teaching-archive` 是纯存档仓库，直接查阅即可。
+> `chaoxing-ops` 走文件系统安装（`git clone https://github.com/Teaching-Works-Lab/chaoxing-ops.git ~/.workbuddy/skills/chaoxing-ops`），不在 Marketplace 目录内；安装与运行要求见其仓库 README。`exam-publish` 同样走文件系统安装（`git clone https://github.com/Teaching-Works-Lab/exam-publish.git ~/.workbuddy/skills/exam-publish`），依赖 ego-browser 与已登录教师端会话，见其仓库 README。`word-template-auto-fill-skill` 同样不在 Marketplace 内，用包内 `python install.py` 安装两个 Skill（依赖 lxml，装后跑 `check_env.py`）。`course-teaching-archive` 是纯存档仓库，直接查阅即可。
 
 ## WorkBuddy 兼容
 
@@ -93,6 +98,7 @@ $course-assessment-archive
 
 ```text
 @skill:chaoxing-ops
+@skill:exam-publish
 @skill:docx-template-to-skill
 @skill:czjtu-project-application-2026
 ```

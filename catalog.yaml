@@ -422,6 +422,31 @@ external:
       - type: optional-companion
         target: course-teaching-workflows
         required: false
+      - type: optional-companion
+        target: exam-publish
+        required: false
+
+  - id: exam-publish
+    repository: https://github.com/Teaching-Works-Lab/exam-publish
+    role: "Publish offline paper exams on Chaoxing (v10596.kaoshi.chaoxing.com): bank setup, Word smart-import and assembly, scoring rules, exam settings, candidate classes, release, notices, and review setup — governed by feed-forward confirmation and a pre-publish checklist."
+    scope: Offline paper / online-marking exam release workflow; not course document production or in-course online exams.
+    install:
+      method: git-clone
+      command: git clone https://github.com/Teaching-Works-Lab/exam-publish.git
+      requires: ego-browser browser automation with an authenticated teacher session
+    provides:
+      - feed-forward-checklist
+      - pre-publish-checklist
+      - multi-choice-scoring-alignment
+      - offline-exam-publishing
+      - review-mode-setup
+    relations:
+      - type: optional-companion
+        target: chaoxing-ops
+        required: false
+      - type: optional-companion
+        target: exam-word-skill
+        required: false
 
   - id: course-teaching-archive
     repository: https://github.com/Teaching-Works-Lab/course-teaching-archive
