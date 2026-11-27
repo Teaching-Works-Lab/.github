@@ -530,6 +530,8 @@ local_skills:
       - miss-ask-protocol
       - confirmed-value-writeback
       - global-skill-relation-map
+      - privacy-pattern-scan
+      - link-integrity-scan
     relations:
       - type: optional-input-to
         target: vpn-login
@@ -553,6 +555,7 @@ local_skills:
       - catalog-registration
       - organization-profile-sync
       - pre-push-privacy-gate
+      - relation-map-consistency-check
     relations:
       - type: optional-input
         target: local-context
