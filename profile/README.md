@@ -25,6 +25,10 @@
 
 ## 它们怎样协作
 
+> 下图是**组织全景概览**（含业务链、内网、缓存层）。其中缓存依赖与 Skill 关系的**权威源**是本机 `~/.workbuddy/skills/local-context/references/relations.md`；两处必须一致的三处关键关系是：缓存六消费者及 key、`vpn-login → jwxt/oa-office` 通道依赖、`exam-word → exam-publish → chaoxing-ops` 业务交接链。改任一处请同步核对。
+>
+> 图中"双向链接/前置依赖"均为**文档级互引**，不是程序自动调用：Skill 靠各自 `description` 语义匹配被加载，加载方读到开头的依赖声明后才按声明主动调用对端。详见权威源 relations.md 第 4 节。
+
 ```mermaid
 flowchart TD
     A[培养方案 PDF] --> B[Training Program Skill Factory]
