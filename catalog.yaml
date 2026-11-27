@@ -418,6 +418,9 @@ external:
       - chapter-management
       - homework-publishing
       - course-resource-upload
+      - link-submission-paste-setting
+      - duplicate-publish-prevention
+      - local-context-account-lookup
     relations:
       - type: optional-companion
         target: course-teaching-workflows
@@ -440,6 +443,8 @@ external:
       - multi-choice-scoring-alignment
       - offline-exam-publishing
       - review-mode-setup
+      - local-context-exam-value-lookup
+      - exam-word-bidirectional-check
     relations:
       - type: optional-companion
         target: chaoxing-ops
