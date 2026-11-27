@@ -458,3 +458,61 @@ external:
       requires: none
     provides:
       - teaching-outcome-archive
+
+# WorkBuddy 本机 Skill：未建公开仓库，不纳入 Marketplace。
+# 这些 Skill 操作校内系统，凭证一律由用户现场输入，不写入 Skill 文件；学生数据不入库。
+local_skills:
+  - id: vpn-login
+    location: ~/.workbuddy/skills/vpn-login
+    role: "Ensure the CZJTU WebVPN channel is logged in before any intranet operation; hand credential entry back to the user and verify the channel by actually opening an intranet site."
+    scope: VPN channel only; no business operations and no credential storage.
+    install:
+      method: workbuddy-local
+      command: copy the skill directory to ~/.workbuddy/skills/vpn-login
+      requires: ego-browser with a persistent profile and a user-entered WebVPN session
+    provides:
+      - vpn-channel-check
+      - vpn-session-verification
+    relations:
+      - type: optional-input-to
+        target: jwxt
+        required: false
+      - type: optional-input-to
+        target: oa-office
+        required: false
+
+  - id: jwxt
+    location: ~/.workbuddy/skills/jwxt
+    role: "Operate the CZJTU academic-affairs system (Zhengfang V8) through the browser: login verification, menu navigation, and exam / student-roll / score / timetable queries."
+    scope: Academic-affairs queries; reuses the vpn-login channel and does not handle VPN itself.
+    install:
+      method: workbuddy-local
+      command: copy the skill directory to ~/.workbuddy/skills/jwxt
+      requires: vpn-login channel plus a user-entered academic-affairs session
+    provides:
+      - exam-schedule-query
+      - student-roll-query
+      - class-score-query
+      - timetable-query
+    relations:
+      - type: optional-input
+        target: vpn-login
+        required: false
+      - type: optional-companion
+        target: course-assessment-archive-skill
+        required: false
+
+  - id: oa-office
+    location: ~/.workbuddy/skills/oa-office
+    role: "Scaffold for CZJTU OA office workflows; page structure and login flow are not yet verified."
+    scope: Skeleton only; first real use must record selectors and menu map before executing write operations.
+    install:
+      method: workbuddy-local
+      command: copy the skill directory to ~/.workbuddy/skills/oa-office
+      requires: vpn-login channel
+    provides:
+      - oa-access-scaffold
+    relations:
+      - type: optional-input
+        target: vpn-login
+        required: false

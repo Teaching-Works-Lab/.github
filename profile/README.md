@@ -19,6 +19,7 @@
 | 查询其他机械与车辆专业 2025 版课程依据 | [mechanical-engineering-syllabus](https://github.com/Teaching-Works-Lab/mechanical-engineering-syllabus)（及 upgrade、energy-and-power、vehicle 各版本） | 课程名称或代码 | 课程字段、指标点关系、派生追踪 |
 | 归档课程教学成果（大纲 + 教案） | [course-teaching-archive](https://github.com/Teaching-Works-Lab/course-teaching-archive) | 已编制的课程大纲、教案 | 按年份分版本的原子化归档目录 |
 | 把 Word 官方模板变成可复用填写 Skill，或填写校内项目申请书 | [word-template-auto-fill-skill](https://github.com/Teaching-Works-Lab/word-template-auto-fill-skill) | `.docx` 模板 + 内容 JSON | 格式零改动的已填 DOCX / 新专用 Skill |
+| 校外访问教务 / OA 内网系统 | `vpn-login` → `jwxt` / `oa-office`（本机 WorkBuddy Skill） | 校内系统网址；凭证由用户现场输入 | VPN 通道验证、考试安排 / 学生名单 / 课表查询 |
 
 ## 它们怎样协作
 
@@ -49,6 +50,9 @@ flowchart TD
     T --> V
     V --> S
     S -.verify_fill 独立验收.-> U[白名单外 0 处改动报告]
+    X[vpn-login<br/>通道检查与验证] -->|访问| Y[校内内网系统<br/>教务 / OA]
+    X -.前置依赖.-> Z1[jwxt<br/>教务查询]
+    X -.前置依赖.-> Z2[oa-office<br/>OA 骨架]
 ```
 
 关系分为四类：
@@ -58,6 +62,7 @@ flowchart TD
 - **生成产物**：培养方案工厂生成新的专业 Skill，但不会静默安装它；Word 模板元技能生成的专用填写 Skill 同样不会静默安装。
 - **独立运营层**：`chaoxing-ops` 面向学习通平台实操（题库导入、章节管理、作业发布、资料库上传），不依赖课程文档链路。`word-template-auto-fill-skill` 是独立的模板填写层：元技能产出专用 Skill，申请书实例直接套用官方模板，两者都用 `verify_fill.py` 独立验收格式保真。`course-teaching-archive` 是纯存档仓库，不含可执行 Skill。
 - **考试发布层**：`exam-publish` 面向学习通**线下纸考/网评**考试的发布（线下题库、Word 智能导入组卷、给分规则、考试设置、发放班级、发布与通知、批阅设置），以「前馈确认 → 执行 → 发布前终检 → 发布」为主线。它与 `chaoxing-ops`（课程内在线运营）分属两套系统、互补不重叠；与 `exam-word-skill` 在纸质卷给分说明上协作——系统多选给分规则必须与纸质卷说明一致，这是发布前最高优先级的前馈项。
+- **内网运营层（本机 Skill）**：`vpn-login` 只负责建立并验证 WebVPN 通道，`jwxt`（教务查询）与 `oa-office`（OA 骨架，待实测）各自负责一个业务系统，并在开头声明对 `vpn-login` 的前置依赖；三者共用同一浏览器 profile，凭证由用户现场输入且不落盘。它们尚未建立公开仓库，登记在 `catalog.yaml` 的 `local_skills` 段；学生数据不进入本组织任何仓库。
 
 ## 安装与触发不是一回事
 
@@ -76,7 +81,7 @@ codex plugin add intelligent-manufacturing-syllabus@teaching-works-lab
 
 添加 Marketplace 只是获得可安装目录，不会自动安装全部 Plugin。安装一个 Plugin 也不会自动安装它的可选协作项或生成产物。
 
-> `chaoxing-ops` 走文件系统安装（`git clone https://github.com/Teaching-Works-Lab/chaoxing-ops.git ~/.workbuddy/skills/chaoxing-ops`），不在 Marketplace 目录内；安装与运行要求见其仓库 README。`exam-publish` 同样走文件系统安装（`git clone https://github.com/Teaching-Works-Lab/exam-publish.git ~/.workbuddy/skills/exam-publish`），依赖 ego-browser 与已登录教师端会话，见其仓库 README。`word-template-auto-fill-skill` 同样不在 Marketplace 内，用包内 `python install.py` 安装两个 Skill（依赖 lxml，装后跑 `check_env.py`）。`course-teaching-archive` 是纯存档仓库，直接查阅即可。
+> `chaoxing-ops` 走文件系统安装（`git clone https://github.com/Teaching-Works-Lab/chaoxing-ops.git ~/.workbuddy/skills/chaoxing-ops`），不在 Marketplace 目录内；安装与运行要求见其仓库 README。`exam-publish` 同样走文件系统安装（`git clone https://github.com/Teaching-Works-Lab/exam-publish.git ~/.workbuddy/skills/exam-publish`），依赖 ego-browser 与已登录教师端会话，见其仓库 README。`word-template-auto-fill-skill` 同样不在 Marketplace 内，用包内 `python install.py` 安装两个 Skill（依赖 lxml，装后跑 `check_env.py`）。`course-teaching-archive` 是纯存档仓库，直接查阅即可。`vpn-login`、`jwxt`、`oa-office` 是本机 WorkBuddy Skill，尚未建公开仓库，也不在 Marketplace 内；登记与依赖见 `catalog.yaml` 的 `local_skills` 段。
 
 ## WorkBuddy 兼容
 
