@@ -516,3 +516,50 @@ local_skills:
       - type: optional-input
         target: vpn-login
         required: false
+
+  - id: local-context
+    location: ~/.workbuddy/skills/local-context
+    role: "Shared local cache and ask-center for real identities, attributions and changing business values; consumers read from cache, ask the user on MISS, and write confirmed values back."
+    scope: Local-only key/value cache at ~/.workbuddy/local-context.json (0600); never stored in Skill files, Git repos or cloud. Credentials (password/token/cookie) are never cached.
+    install:
+      method: workbuddy-local
+      command: copy the skill directory to ~/.workbuddy/skills/local-context
+      requires: none (pure local file access)
+    provides:
+      - cached-value-lookup
+      - miss-ask-protocol
+      - confirmed-value-writeback
+      - global-skill-relation-map
+    relations:
+      - type: optional-input-to
+        target: vpn-login
+        required: false
+      - type: optional-input-to
+        target: jwxt
+        required: false
+      - type: optional-input-to
+        target: oa-office
+        required: false
+
+  - id: org-catalog-sync
+    location: ~/.workbuddy/skills/org-catalog-sync
+    role: "Maintain the Teaching-Works-Lab/.github organization catalog: sync catalog.yaml, profile/README.md and marketplace.json, then validate, privacy-check, commit and push."
+    scope: Organization-directory updates only; never installs plugins, never edits registered repos, never uploads student data or credentials.
+    install:
+      method: workbuddy-local
+      command: copy the skill directory to ~/.workbuddy/skills/org-catalog-sync
+      requires: local-context for real identity/attribution values; gh CLI with SSH push access
+    provides:
+      - catalog-registration
+      - organization-profile-sync
+      - pre-push-privacy-gate
+    relations:
+      - type: optional-input
+        target: local-context
+        required: false
+      - type: optional-output-to
+        target: jwxt
+        required: false
+      - type: optional-output-to
+        target: oa-office
+        required: false
