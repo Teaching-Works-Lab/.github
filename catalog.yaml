@@ -402,6 +402,40 @@ items:
       - type: optional-input-to
         target: course-teaching-workflows
         required: false
+
+  - id: curriculum-dag-kit
+    type: visualization-skill
+    repository: https://github.com/Teaching-Works-Lab/curriculum-dag-kit
+    plugin_name: curriculum-dag-kit
+    role: Convert validated training-program data into standalone interactive 2D swimlane baseline perspective and revision DAG HTML workbenches.
+    scope: Multi-dimensional curriculum perspective views, elective single-pick verification, and revision topology sandboxes; upstream data extraction remains in training-program-skill-factory.
+    install:
+      policy: AVAILABLE
+      command: codex plugin add curriculum-dag-kit@teaching-works-lab
+      auto_installs: []
+    skills:
+      explicit_triggers:
+        - $curriculum-dag-kit
+      bundled:
+        - curriculum-dag-kit
+    inputs:
+      - "*-syllabus/data/program.json"
+      - baseline perspective and revision dataset JSON
+    outputs:
+      - domain-mapping.template.json
+      - baseline-perspective.html
+      - revision-workbench.html
+    provides:
+      - curriculum-perspective-visualization
+      - elective-pool-single-pick-validation
+      - revision-topology-sandbox
+    relations:
+      - type: optional-input
+        target: training-program-skill-factory
+        required: false
+      - type: optional-input
+        target: intelligent-manufacturing-syllabus
+        required: false
 # 未打包为 Codex Plugin 的仓库：按各自仓库 README 安装（git clone / 文件系统加载），
 # 不在 Marketplace 目录内，install.command 仅为安装方式说明。
 external:
@@ -463,6 +497,23 @@ external:
       requires: none
     provides:
       - teaching-outcome-archive
+
+  - id: curriculum-dag-showcase
+    repository: https://github.com/Teaching-Works-Lab/curriculum-dag-showcase
+    homepage: https://teaching-works-lab.github.io/curriculum-dag-showcase/
+    role: Multi-major portal and GitHub Pages showcase hosting validated 2025 baseline perspective and 2027 revision DAG workbenches built with curriculum-dag-kit.
+    scope: Static web showcase and versioned JSON/Markdown curriculum design deliverables; generation logic lives in curriculum-dag-kit.
+    install:
+      method: reference
+      command: none
+      requires: none
+    provides:
+      - curriculum-dag-pages-portal
+      - intelligent-manufacturing-2025-2027-dag
+    relations:
+      - type: generated-by
+        target: curriculum-dag-kit
+        required: false
 
 # WorkBuddy 本机 Skill：未建公开仓库，不纳入 Marketplace。
 # 这些 Skill 操作校内系统，凭证一律由用户现场输入，不写入 Skill 文件；学生数据不入库。

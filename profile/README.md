@@ -9,6 +9,8 @@
 | 你的任务 | 使用仓库 | 典型输入 | 主要产出 |
 | --- | --- | --- | --- |
 | 从培养方案建立一个专业的数据 Skill | [training-program-skill-factory](https://github.com/Teaching-Works-Lab/training-program-skill-factory) | 培养方案 PDF、复核决定 | 可查询、可审核的专业 Skill |
+| 生成培养方案多维透视图与版本重构 DAG 工作台 | [curriculum-dag-kit](https://github.com/Teaching-Works-Lab/curriculum-dag-kit) | `*-syllabus/data/program.json`、课程内容域与先修复核 JSON | 校验通过的离线 2D 泳道透视 / 重构沙盒 HTML |
+| 浏览各专业 2025/2027 培养方案 DAG 成品门户（Pages） | [curriculum-dag-showcase](https://github.com/Teaching-Works-Lab/curriculum-dag-showcase) | `curriculum-dag-kit` 校验后的数据集与重构文档 | [GitHub Pages 在线透视门户](https://teaching-works-lab.github.io/curriculum-dag-showcase/)（含智能制造 2025/2027 v2） |
 | 查询智能制造工程 2025 版课程依据 | [intelligent-manufacturing-syllabus](https://github.com/Teaching-Works-Lab/intelligent-manufacturing-syllabus) | 课程名称或代码 | 课程字段、指标点关系、派生追踪 |
 | 建立课程基座、设计考核或编制课程大纲 | [course-teaching-workflows](https://github.com/Teaching-Works-Lab/course-teaching-workflows) | PPT、教材、参考大纲、培养方案依据 | `course-foundation.md`、`assessment-plan.md`、大纲 DOCX |
 | 编制教案（Markdown 可编辑 + Word 定稿） | [lesson-plan-compiler](https://github.com/Teaching-Works-Lab/lesson-plan-compiler) | PPT、教材、课程大纲、培养方案依据 | `教案-working.md`、`教案.docx` |
@@ -34,6 +36,8 @@ flowchart TD
     A[培养方案 PDF] --> B[Training Program Skill Factory]
     B -->|生成但不自动安装| C[专业培养方案数据 Skill]
     C -->|可选培养方案依据| D[Course Teaching Workflows]
+    C -.多维透视与重构模板.-> DAGKIT[Curriculum DAG Kit<br/>2025透视 / 2027重构模板]
+    DAGKIT -->|编译输出静态站点| DAGSHOW[Curriculum DAG Showcase<br/>GitHub Pages 交互门户]
     E[PPT / 教材 / 教案 / 参考大纲] --> D
     D --> F[课程基座]
     D --> G[考核设计]
